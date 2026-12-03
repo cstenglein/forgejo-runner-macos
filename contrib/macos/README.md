@@ -2,11 +2,11 @@
 
 These scripts compile the actual source in this checkout. They do not download
 a prebuilt runner or copy the Windows fork's source fixes. The runner code is
-unchanged from upstream v13.2.2.
+unchanged from upstream v13.3.0.
 
 ## Status
 
-Verified locally on 2026-11-07 using macOS 27.2 ARM64, Go 1.26.8 and Node.js
+Verified locally on 2026-12-03 using macOS 27.2 ARM64, Go 1.26.11 and Node.js
 24.22.2:
 
 - Native ARM64 executable, version output and JSON build manifest.
@@ -36,7 +36,7 @@ platform verification are tracked in the repository's Actions and Releases.
 
 - macOS on Apple Silicon or Intel, Git, and Xcode or Command Line Tools with its
   license accepted.
-- Go. The scripts select `toolchain` from `go.mod` (currently `go1.26.8`), which Go
+- Go. The scripts select `toolchain` from `go.mod` (currently `go1.26.11`), which Go
   may download on first use. An explicit `GOTOOLCHAIN` override is supported and
   the actual compiler version is recorded in the build manifest.
 - Node.js 24 on the service's PATH for the smoke workflow's JavaScript action.
@@ -49,7 +49,7 @@ Bash, Python and Docker are not required for this native host setup.
 ```sh
 ./contrib/macos/build.sh
 # Or assign a community version explicitly:
-./contrib/macos/build.sh 13.2.2-macos.1
+./contrib/macos/build.sh 13.3.0-macos.1
 ```
 
 Build output is in `dist/macos/`. The JSON manifest records the revision, dirty
