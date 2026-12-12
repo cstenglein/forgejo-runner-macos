@@ -14,11 +14,11 @@ service_root=/Library/ForgejoRunner
 label=io.github.cstenglein.forgejo-runner
 plist="/Library/LaunchDaemons/$label.plist"
 node_binary=''
-for candidate in /opt/homebrew/opt/node@24/bin/node /usr/local/opt/node@24/bin/node; do
+for candidate in /opt/homebrew/opt/node/bin/node /usr/local/opt/node/bin/node; do
     if [[ -x $candidate ]]; then node_binary=$candidate; break; fi
 done
-[[ -n $node_binary ]] || die 'Install a service-accessible Node.js runtime first: brew install node@24'
-[[ $("$node_binary" -p 'process.versions.node.split(".")[0]') == 24 ]] || die 'Node.js 24 is required.'
+[[ -n $node_binary ]] || die 'Install a service-accessible Node.js runtime first: brew install node'
+[[ $("$node_binary" -p 'process.versions.node.split(".")[0]') == 26 ]] || die 'Node.js 26 is required.'
 /usr/bin/plutil -lint "$MACOS_SCRIPT_DIR/launchdaemon.plist"
 FORGEJO_SERVICE_VALIDATE_ONLY=1 "$node_binary" "$MACOS_SCRIPT_DIR/service-config.js" "$private_config" "$service_root"
 [[ $EUID -eq 0 ]] || die 'Administrator privileges are required. Run this script with sudo.'
@@ -71,7 +71,7 @@ install -o root -g wheel -m 0644 "$MACOS_SCRIPT_DIR/launchdaemon.plist" "$plist"
 # Verify tools with the actual service identity and a login-independent PATH.
 # Do not inherit the invoking administrator's private working directory.
 cd "$service_root/home"
-service_path='/opt/homebrew/opt/node@24/bin:/usr/local/opt/node@24/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin'
+service_path='/opt/homebrew/opt/node/bin:/usr/local/opt/node/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin'
 sudo -u "$service_user" /usr/bin/env -i HOME="$service_root/home" PATH="$service_path" "$service_root/bin/forgejo-runner" --version
 sudo -u "$service_user" /usr/bin/env -i HOME="$service_root/home" PATH="$service_path" node --version
 sudo -u "$service_user" /usr/bin/env -i HOME="$service_root/home" PATH="$service_path" git --version

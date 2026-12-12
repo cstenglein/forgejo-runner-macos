@@ -12,7 +12,7 @@ of the automated verification.
 Install Node.js independently of interactive NVM initialization:
 
 ```sh
-brew install node@24
+brew install node
 ```
 
 Build a committed source revision using `build.sh`. Store your runner connection

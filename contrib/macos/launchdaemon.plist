@@ -16,7 +16,7 @@
     <key>EnvironmentVariables</key>
     <dict>
         <key>HOME</key><string>/Library/ForgejoRunner/home</string>
-        <key>PATH</key><string>/opt/homebrew/opt/node@24/bin:/usr/local/opt/node@24/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+        <key>PATH</key><string>/opt/homebrew/opt/node/bin:/usr/local/opt/node/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
         <key>TMPDIR</key><string>/Library/ForgejoRunner/home/tmp/</string>
     </dict>
     <key>RunAtLoad</key><true/>

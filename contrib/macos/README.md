@@ -39,7 +39,7 @@ platform verification are tracked in the repository's Actions and Releases.
 - Go. The scripts select `toolchain` from `go.mod` (currently `go1.26.11`), which Go
   may download on first use. An explicit `GOTOOLCHAIN` override is supported and
   the actual compiler version is recorded in the build manifest.
-- Node.js 24 on the service's PATH for the smoke workflow's JavaScript action.
+- Node.js 26 on the service's PATH for the smoke workflow's JavaScript action.
 
 Scripts use `/bin/bash` and macOS tools, including `plutil` and `shasum`. Homebrew
 Bash, Python and Docker are not required for this native host setup.
